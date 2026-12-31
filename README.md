@@ -54,7 +54,8 @@ Widgets without ticking seconds refresh at most once a minute, with a non-wakeup
   current/target amount fields.
 - A target is a fixed instant. Changing time zone changes the date and time shown, not the moment.
 - Room only; DataStore is used just for Glance's per-widget state.
-- `core-google-shortcuts` is declared as requested. The launcher menu works with `core-ktx` alone.
+- Launcher shortcuts use `ShortcutManagerCompat` from `core-ktx`. `core-google-shortcuts` is left out:
+  nothing used it, and its Tink dependency broke the R8 release build.
 - Database version 1 has no migrations yet. Add one before changing the schema after release.
 
 Fonts: Space Grotesk, Geist, Space Mono (OFL, see `licenses/`).

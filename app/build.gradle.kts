@@ -61,7 +61,6 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation("androidx.core:core-ktx:1.15.0")
-    implementation("androidx.core:core-google-shortcuts:1.1.0")
 
     testImplementation("junit:junit:4.13.2")
 }

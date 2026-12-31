@@ -4,7 +4,19 @@ Kotlin, Jetpack Compose, Glance, Room. MVVM + StateFlow. minSdk 26.
 
 ## Build
 - Android Studio: open the folder and sync. The wrapper JAR is not included; if Studio asks, let it use Gradle 8.11.1.
-- GitHub: push to a repo. The `Build APK` action runs the tests and uploads the APK.
+- GitHub: push to a repo. The `Build APK` action runs the tests and uploads the release APK.
+
+## Release signing (do this once)
+    keytool -genkeypair -v -keystore release.jks -alias countdown -keyalg RSA -keysize 2048 -validity 10000
+    base64 -w0 release.jks     # macOS: base64 -i release.jks
+In GitHub: Settings -> Secrets and variables -> Actions. Add `KEYSTORE_BASE64` (that output),
+`KEYSTORE_PASSWORD`, `KEY_ALIAS` (`countdown`) and `KEY_PASSWORD`.
+
+Back up `release.jks` and its password. Without them you can't ship an update to installed copies.
+Never commit the file. Raise `versionCode` for every release.
+
+Local build with the same key: set `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
+`KEY_PASSWORD`, then run `gradle assembleRelease`.
 
 ## Layout
     domain/     model and TimeEngine (pure Kotlin, unit tested)

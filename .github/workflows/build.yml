@@ -9,6 +9,23 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.11.1 }
-      - run: gradle testDebugUnitTest assembleDebug
+      - name: Restore signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing key set. This APK is debug-signed and can't update a previous install."
+          fi
+      - run: gradle testDebugUnitTest assembleRelease
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - run: ls -lh app/build/outputs/apk/release/
       - uses: actions/upload-artifact@v4
-        with: { name: countdown-apk, path: app/build/outputs/apk/debug/*.apk }
+        with: { name: countdown-release-apk, path: app/build/outputs/apk/release/*.apk }
+      - uses: actions/upload-artifact@v4
+        with: { name: r8-mapping, path: app/build/outputs/mapping/release/mapping.txt }

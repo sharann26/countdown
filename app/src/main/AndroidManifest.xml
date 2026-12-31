@@ -5,7 +5,7 @@
 
     <application
         android:name=".CountdownApp"
-        android:icon="@drawable/ic_launcher"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.Countdown">
 
@@ -35,6 +35,13 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_medium" />
+        </receiver>
+
+        <receiver android:name=".widget.GoalListWidgetReceiver" android:exported="true" android:label="@string/widget_list">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_list" />
         </receiver>
 
         <receiver android:name=".widget.WidgetRefreshReceiver" android:exported="false">

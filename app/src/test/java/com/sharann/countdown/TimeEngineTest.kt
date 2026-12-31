@@ -38,5 +38,13 @@ class TimeEngineTest {
 
     @Test fun noRefreshAfterTarget() = assertNull(TimeEngine.nextRefreshAt(0, 1, all))
 
+    @Test fun compactKeepsTwoLargestUnits() {
+        assertEquals(DisplayUnits(minutes = false), TimeEngine.compact(all))
+        assertEquals(
+            DisplayUnits(days = false, hours = false),
+            TimeEngine.compact(DisplayUnits(days = false, hours = false, minutes = false, seconds = true)),
+        )
+    }
+
     @Test fun progressIsElapsedShare() = assertEquals(0.25f, TimeEngine.progress(0, 100, 25))
 }

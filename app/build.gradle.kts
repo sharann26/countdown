@@ -13,8 +13,8 @@ android {
         applicationId = "com.sharann.countdown"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         resourceConfigurations += "en" // Drops library translations the app doesn't use.
     }
     val keystore = System.getenv("KEYSTORE_FILE")

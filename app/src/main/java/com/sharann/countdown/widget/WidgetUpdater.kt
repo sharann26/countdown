@@ -16,12 +16,13 @@ import com.sharann.countdown.domain.TimeEngine
 import com.sharann.countdown.repository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 object WidgetUpdater {
     fun hasWidgets(context: Context): Boolean {
         val manager = AppWidgetManager.getInstance(context)
-        return listOf(SmallWidgetReceiver::class.java, MediumWidgetReceiver::class.java)
+        return listOf(SmallWidgetReceiver::class.java, MediumWidgetReceiver::class.java, GoalListWidgetReceiver::class.java)
             .any { manager.getAppWidgetIds(ComponentName(context, it)).isNotEmpty() }
     }
 
@@ -40,6 +41,15 @@ object WidgetUpdater {
                 val due = item?.let { TimeEngine.nextRefreshAt(it.targetAt, now, it.units) }
                 if (due != null && (next == null || due < next!!)) next = due
             }
+        }
+        val list = GoalListWidget()
+        manager.getGlanceIds(list.javaClass).forEach { id ->
+            updateAppWidgetState(context, id) { it[WidgetKeys.refreshedAt] = now }
+            list.update(context, id)
+            context.repository.countdowns.first()
+                .mapNotNull { TimeEngine.nextRefreshAt(it.targetAt, now, TimeEngine.compact(it.units)) }
+                .minOrNull()
+                ?.let { due -> next = minOf(due, next ?: due) }
         }
         schedule(context, next)
     }

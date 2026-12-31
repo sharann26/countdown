@@ -44,6 +44,16 @@ object TimeEngine {
         return ((now - createdAt).toFloat() / (targetAt - createdAt)).coerceIn(0f, 1f)
     }
 
+    /** The two largest of days, hours and minutes, for one-line rows. */
+    fun compact(units: DisplayUnits): DisplayUnits {
+        val keep = selected(units.copy(seconds = false)).take(2)
+        return DisplayUnits(
+            days = TimeUnitType.DAYS in keep,
+            hours = TimeUnitType.HOURS in keep,
+            minutes = TimeUnitType.MINUTES in keep || keep.isEmpty(),
+        )
+    }
+
     /** A Chronometer prints H:MM:SS, so it can only stand in for Hours + Minutes + Seconds. */
     fun canTick(units: DisplayUnits) = units.hours && units.minutes && units.seconds
 

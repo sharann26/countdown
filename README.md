@@ -59,3 +59,5 @@ Widgets without ticking seconds refresh at most once a minute, with a non-wakeup
 - Database version 1 has no migrations yet. Add one before changing the schema after release.
 
 Fonts: Space Grotesk, Geist, Space Mono (OFL, see `licenses/`).
+
+App icon: cut from a supplied image. Confirm you hold the rights to it before publishing.

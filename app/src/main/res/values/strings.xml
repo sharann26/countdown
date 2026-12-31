@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Countdown</string>
+    <string name="shortcut_new">New Countdown</string>
+    <string name="shortcut_pinned">Pinned Goals</string>
+    <string name="widget_small">Countdown 2×2</string>
+    <string name="widget_medium">Countdown 4×2</string>
+</resources>

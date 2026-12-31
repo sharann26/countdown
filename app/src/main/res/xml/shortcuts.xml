@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_countdown"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/shortcut_new">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="countdown://new"
+            android:targetPackage="com.sharann.countdown"
+            android:targetClass="com.sharann.countdown.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="pinned_goals"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_pin"
+        android:shortcutShortLabel="@string/shortcut_pinned">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="countdown://pinned"
+            android:targetPackage="com.sharann.countdown"
+            android:targetClass="com.sharann.countdown.MainActivity" />
+    </shortcut>
+</shortcuts>
